@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.env
+*.venv/
+env/
+venv/
+
+# Docker
+*.log
+*.pid
+*.swp
+docker-compose.override.yml
+*.tmp
+
+# VSCode / IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Pytest / caches
+.pytest_cache/
+htmlcov/

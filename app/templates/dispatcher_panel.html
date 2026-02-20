@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dispatcher Panel</title></head>
+<body>
+<h1>Dispatcher Panel</h1>
+<table border="1">
+<tr><th>ID</th><th>Client</th><th>Status</th><th>Assigned To</th><th>Actions</th></tr>
+{% for r in requests %}
+<tr>
+<td>{{ r.id }}</td>
+<td>{{ r.clientName }}</td>
+<td>{{ r.status }}</td>
+<td>{{ r.assignedTo.name if r.assignedTo else "" }}</td>
+<td>
+<form method="post" action="/assign/{{ r.id }}">
+<select name="master_id">
+  {% for m in masters %}
+  <option value="{{ m.id }}">{{ m.name }}</option>
+  {% endfor %}
+</select>
+<button type="submit">Assign</button>
+</form>
+<form method="post" action="/cancel/{{ r.id }}">
+<button type="submit">Cancel</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>

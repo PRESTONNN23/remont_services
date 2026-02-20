@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Master Panel</title></head>
+<body>
+<h1>Master Panel</h1>
+<table border="1">
+<tr><th>ID</th><th>Client</th><th>Status</th><th>Actions</th></tr>
+{% for r in requests %}
+<tr>
+<td>{{ r.id }}</td>
+<td>{{ r.clientName }}</td>
+<td>{{ r.status }}</td>
+<td>
+{% if r.status == 'assigned' %}
+<form method="post" action="/take/{{ r.id }}/{{ master_id }}">
+<button type="submit">Take in Progress</button>
+</form>
+{% elif r.status == 'in_progress' %}
+<form method="post" action="/done/{{ r.id }}">
+<button type="submit">Done</button>
+</form>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>
